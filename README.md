@@ -35,9 +35,13 @@ Each entry looks like this:
 
 ## Build a standalone .exe
 
-1. In the Godot editor, go to **Editor → Manage Export Templates** and download the templates for 4.7.
-2. Go to **Project → Export → Add… → Windows Desktop**.
-3. Click **Export Project** and pick a path such as `build/QuickPrompt.exe`.
+You need the Godot 4.7 export templates installed (in the editor: **Editor → Manage Export Templates**). Then run:
+
+```
+godot --headless --path . --export-release "Windows Desktop" build/QuickPrompt.exe
+```
+
+The `Windows Desktop` preset in `export_presets.cfg` builds a release exe with no console window. It embeds the game data in the exe, ships no D3D12 or ANGLE DLLs, and leaves out `tests/`. The result is a single `build/QuickPrompt.exe` with nothing else to copy. `build/` is git-ignored.
 
 ## Tests
 
